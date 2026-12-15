@@ -1,6 +1,7 @@
 [package]
 name = "venue_example"
 version.workspace = true
+publish = false
 description = "FIX 4.4 + custom venue overlay, only the messages this venue uses"
 edition.workspace = true
 rust-version.workspace = true
