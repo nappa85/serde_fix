@@ -1,9 +1,7 @@
+//! FIXT 1.1: the session messages and the standard header and trailer shared
+//! by the FIX 5.x application crates (`fix50`, `fix50sp1`, `fix50sp2`).
+//!
+//! [`Message`] here holds session messages only; each application crate has a
+//! `Message` with its own application messages too.
 
-#![warn(unused_extern_crates)]
-#![allow(clippy::upper_case_acronyms)]
-
-pub mod standard_message_header;
-pub use standard_message_header::StandardMessageHeader;
-pub mod standard_message_trailer;
-pub use standard_message_trailer::StandardMessageTrailer;
-pub mod messages;
+include!(concat!(env!("OUT_DIR"), "/fixt11.rs"));

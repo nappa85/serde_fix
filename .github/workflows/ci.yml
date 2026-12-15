@@ -1,0 +1,115 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+  # Weekly, so new RustSec advisories show up without a push.
+  schedule:
+    - cron: "0 6 * * 1"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  # Generated crates are large: incremental caches only cost disk in CI.
+  CARGO_INCREMENTAL: 0
+  RUSTFLAGS: -D warnings
+
+jobs:
+  fmt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - run: cargo fmt --all --check
+
+  clippy:
+    # Lint levels (clippy::pedantic included) live in [workspace.lints] in Cargo.toml.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo clippy --workspace --all-targets
+      - name: fix_message with single versions
+        run: |
+          cargo clippy -p fix_message --no-default-features --features fix44
+          cargo clippy -p fix_message --no-default-features --features fix50sp2
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test --workspace
+
+  msrv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@1.85
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo check --workspace --all-targets
+
+  docs:
+    runs-on: ubuntu-latest
+    env:
+      RUSTDOCFLAGS: -D warnings
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo doc --workspace --no-deps
+
+  audit:
+    # Known vulnerabilities, plus unmaintained and yanked crates.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-audit
+      # Cargo.lock is not committed: audit what a fresh resolution picks today.
+      - run: cargo generate-lockfile
+      - run: cargo audit --deny warnings
+
+  deny:
+    # Advisories, licenses, duplicate or wildcard dependencies, sources: see deny.toml.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          command: check all
+
+  fuzz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@nightly
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-fuzz
+      - name: Fuzz each target for a minute
+        working-directory: fuzz
+        # The fuzzer sets its own RUSTFLAGS for sanitizers and coverage. The
+        # prebuilt cargo-fuzz is a musl binary and would default to the musl
+        # target, where the address sanitizer is not available: name the target.
+        env:
+          RUSTFLAGS: ""
+        run: |
+          for target in decode_fix44 decode_any; do
+            corpus=$([ "$target" = decode_fix44 ] && echo fix44 || echo any)
+            mkdir -p corpus/$corpus
+            cargo fuzz run --target x86_64-unknown-linux-gnu $target corpus/$corpus seeds/$corpus -- -max_total_time=60 -max_len=4096
+          done

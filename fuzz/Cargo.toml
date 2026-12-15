@@ -1,0 +1,31 @@
+[package]
+name = "serde_fix_fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+serde_fix = { path = "../serde_fix" }
+fix44 = { path = "../fix44" }
+fix_message = { path = "../fix_message" }
+
+# Not part of the main workspace: built with nightly and sanitizer flags.
+[workspace]
+
+[[bin]]
+name = "decode_fix44"
+path = "fuzz_targets/decode_fix44.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "decode_any"
+path = "fuzz_targets/decode_any.rs"
+test = false
+doc = false
+bench = false

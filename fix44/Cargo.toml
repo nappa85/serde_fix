@@ -1,16 +1,24 @@
 [package]
 name = "fix44"
-version = "0.1.0"
-authors = ["Marco Napetti <nappa85@therocktrading.com>"]
-license = "MIT/Apache-2.0"
-description = "FiX meets Serde"
-categories = ["encoding", "financial"]
-keywords = ["serde", "serialization", "fix"]
-edition = "2021"
+version.workspace = true
+description = "FIX 4.4, full spec, generated at build time"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+categories.workspace = true
+keywords.workspace = true
+readme.workspace = true
 
 [dependencies]
-serde_fix = { "path" = "../serde_fix" }
-fix_common = { path = "../fix_common" }
-serde = { version = "1", features = ["derive"] }
+serde_fix = { workspace = true }
+
+[build-dependencies]
+fix_codegen = { workspace = true }
 
 [dev-dependencies]
+serde_json = "1"
+
+[lints]
+workspace = true

@@ -1,0 +1,19 @@
+[package]
+name = "fix_codegen"
+version.workspace = true
+description = "Generates typed FIX messages from QuickFIX XML specs, for use in build.rs"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+categories.workspace = true
+keywords.workspace = true
+readme = "README.md"
+
+[dependencies]
+roxmltree = "0.21"
+heck = "0.5"
+
+[lints]
+workspace = true

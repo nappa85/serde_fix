@@ -1,17 +1,20 @@
 [package]
 name = "serde_fix"
-version = "0.1.0"
-authors = ["Marco Napetti <nappa85@therocktrading.com>"]
-license = "MIT/Apache-2.0"
-description = "FiX meets Serde"
-categories = ["encoding", "financial"]
-keywords = ["serde", "serialization", "fix"]
-edition = "2021"
+version.workspace = true
+description = "FIX tag=value serde format, schema carried by the types"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+categories.workspace = true
+keywords.workspace = true
+readme = "README.md"
 
 [dependencies]
-itoa = "0.4"
-ryu = "1"
-serde = { version = "1", features = ["derive"] }
-chrono = { version = "0.4", features = ["serde"] }
+serde.workspace = true
+rust_decimal = { version = "1", default-features = false, features = ["std", "serde"] }
+jiff = { version = "1.1", default-features = false, features = ["std"] }
 
-[dev-dependencies]
+[lints]
+workspace = true

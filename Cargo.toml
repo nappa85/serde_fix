@@ -1,21 +1,51 @@
 [workspace]
-
+resolver = "3"
 members = [
     "serde_fix",
-    "fix_common",
-    "fixt11",
-    "fix50sp2",
-    "fix50sp1",
-    "fix50",
-    "fix44",
-    "fix43",
-    "fix42",
-    "fix41",
+    "fix_codegen",
     "fix40",
+    "fix41",
+    "fix42",
+    "fix43",
+    "fix44",
+    "fixt11",
+    "fix50",
+    "fix50sp1",
+    "fix50sp2",
     "fix_message",
+    "venue_example",
+    "benches",
 ]
-exclude = [
-    "code_generator",
-    "enum_checker",
-    "fix_message_viewer",
-]
+exclude = ["fuzz"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+authors = ["Marco Napetti"]
+readme = "README.md"
+repository = "https://github.com/nappa85/serde_fix"
+categories = ["encoding", "finance"]
+keywords = ["fix", "serde", "protocol", "trading"]
+
+[workspace.dependencies]
+serde_fix = { path = "serde_fix", version = "0.1.0" }
+fix_codegen = { path = "fix_codegen", version = "0.1.0" }
+fixt11 = { path = "fixt11", version = "0.1.0" }
+fix40 = { path = "fix40", version = "0.1.0" }
+fix41 = { path = "fix41", version = "0.1.0" }
+fix42 = { path = "fix42", version = "0.1.0" }
+fix43 = { path = "fix43", version = "0.1.0" }
+fix44 = { path = "fix44", version = "0.1.0" }
+fix50 = { path = "fix50", version = "0.1.0" }
+fix50sp1 = { path = "fix50sp1", version = "0.1.0" }
+fix50sp2 = { path = "fix50sp2", version = "0.1.0" }
+serde = "1.0.200"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unused_qualifications = "warn"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }

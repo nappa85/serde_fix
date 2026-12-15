@@ -1,0 +1,36 @@
+<!-- Example of a venue's custom dictionary, applied on top of FIX44.xml.
+     Same QuickFIX XML format: fields are added, messages and components with an
+     existing MsgType/name are extended, new ones are added. -->
+<fix type='FIX' major='4' minor='4'>
+ <messages>
+  <message name='NewOrderSingle' msgtype='D' msgcat='app'>
+   <field name='VenueOrderTag' required='N' />
+   <component name='VenueStrategy' required='N' />
+  </message>
+  <message name='VenueOrderAck' msgtype='U1' msgcat='app'>
+   <field name='ClOrdID' required='Y' />
+   <field name='VenueAckStatus' required='Y' />
+   <field name='Text' required='N' />
+  </message>
+ </messages>
+ <components>
+  <component name='VenueStrategy'>
+   <field name='VenueStrategyName' required='Y' />
+   <group name='NoVenueStrategyParams' required='N'>
+    <field name='VenueStrategyParamName' required='Y' />
+    <field name='VenueStrategyParamValue' required='N' />
+   </group>
+  </component>
+ </components>
+ <fields>
+  <field number='20001' name='VenueOrderTag' type='STRING' />
+  <field number='20002' name='VenueAckStatus' type='CHAR'>
+   <value enum='A' description='ACCEPTED' />
+   <value enum='R' description='REJECTED' />
+  </field>
+  <field number='20003' name='VenueStrategyName' type='STRING' />
+  <field number='20004' name='NoVenueStrategyParams' type='NUMINGROUP' />
+  <field number='20005' name='VenueStrategyParamName' type='STRING' />
+  <field number='20006' name='VenueStrategyParamValue' type='STRING' />
+ </fields>
+</fix>

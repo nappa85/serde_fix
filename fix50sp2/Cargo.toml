@@ -1,17 +1,22 @@
 [package]
 name = "fix50sp2"
-version = "0.1.0"
-authors = ["Marco Napetti <nappa85@therocktrading.com>"]
-license = "MIT/Apache-2.0"
-description = "FiX meets Serde"
-categories = ["encoding", "financial"]
-keywords = ["serde", "serialization", "fix"]
-edition = "2021"
+version.workspace = true
+description = "FIX50SP2 application messages on the FIXT 1.1 transport, generated at build time"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+categories.workspace = true
+keywords.workspace = true
+readme.workspace = true
 
 [dependencies]
-serde_fix = { "path" = "../serde_fix" }
-fix_common = { path = "../fix_common" }
-fixt11 = { path = "../fixt11" }
-serde = { version = "1", features = ["derive"] }
+serde_fix = { workspace = true }
+fixt11 = { workspace = true }
 
-[dev-dependencies]
+[build-dependencies]
+fix_codegen = { workspace = true }
+
+[lints]
+workspace = true
